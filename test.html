@@ -1,0 +1,82 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Camel Up — p5.js Prototype</title>
+  <link rel="stylesheet" href="styles.css" />
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/p5.js/1.9.0/p5.min.js"></script>
+  <script src="js/config.js" defer></script>
+  <script src="js/state.js" defer></script>
+  <script src="js/movement.js" defer></script>
+  <script src="js/sidebar.js" defer></script>
+  <script src="js/flow.js" defer></script>
+  <script src="js/rendering.js" defer></script>
+  <script src="js/ui.js" defer></script>
+  <script src="js/lifecycle.js" defer></script>
+</head>
+<body>
+  <div class="wrap">
+    <!-- Main drawing surface and bets -->
+    <div class="left-column">
+      <div id="sketch" class="panel"></div>
+
+      <aside class="panel bets-panel">
+        <h1>Leg Betting</h1>
+        <div class="tiny">(+5 if 1st, +3 if 2nd, -1 otherwise)</div>
+
+        <div id="betButtons" class="bet-grid"></div>
+
+        <h1 class="section-title">Your Bets (this leg)</h1>
+        <div id="bets" class="bets"></div>
+      </aside>
+    </div>
+
+    <!-- Roll history panel -->
+    <aside class="panel log-panel">
+      <h1 class="log-title">Recent Rolls</h1>
+      <div id="rollLog" class="roll-log"></div>
+    </aside>
+
+    <!-- Sidebar controls and status -->
+    <aside class="panel">
+      <h1>Camel Up — p5.js (Lite)</h1>
+
+      <div class="row controls">
+        <button id="rollBtn">🎲 Roll</button>
+        <button id="nextLegBtn" class="secondary">↻ End Leg</button>
+        <button id="restartBtn" class="secondary">⟲ Restart Race</button>
+      </div>
+
+      <div class="row tile-mode">
+        <label class="badge">Desert tile mode:</label>
+        <button id="oasisBtn">Place +1 (Oasis)</button>
+        <button id="desertBtn">Place -1 (Desert)</button>
+        <button id="eraseBtn" class="secondary">Eraser</button>
+      </div>
+
+      <div class="stat points">
+        <div>Player Points</div>
+        <div id="points">0</div>
+      </div>
+
+      <div class="stat">
+        <div>Dice left this leg</div>
+        <div id="diceLeft">5</div>
+      </div>
+
+      <div class="stat">
+        <div>Current leader</div>
+        <div id="leader" class="lead">—</div>
+      </div>
+
+      <h1 class="section-title">Standings</h1>
+      <div id="standings" class="bets"></div>
+
+      <div class="footer">
+        Rules implemented: stacking, 5 camel dice (1–3), leg betting (solo scoring), oasis/desert tiles (+1 top / -1 bottom). Race ends when a camel reaches or passes the finish.
+      </div>
+    </aside>
+  </div>
+</body>
+</html>

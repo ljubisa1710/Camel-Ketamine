@@ -1,0 +1,250 @@
+/*
+ * Camel Up prototype styling
+ * Breaks visual styles into discrete sections for readability.
+ */
+:root {
+  --bg: #0f1220;
+  --panel: #151935;
+  --ink: #e8ebf7;
+  --muted: #aeb6d7;
+  --accent: #7dd3fc;
+  --win: #22c55e;
+  --lose: #ef4444;
+}
+
+html,
+body {
+  height: 100%;
+  margin: 0;
+  background: linear-gradient(180deg, #0e1227, #0a0d1b);
+  font-family: Inter, system-ui, -apple-system, Segoe UI, Roboto, Ubuntu,
+    Cantarell, Noto Sans, sans-serif;
+  color: var(--ink);
+}
+
+.wrap {
+  display: grid;
+  grid-template-columns: 1fr 240px 340px;
+  gap: 16px;
+  padding: 16px;
+}
+
+.left-column {
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+}
+
+.panel {
+  background: var(--panel);
+  border-radius: 16px;
+  box-shadow: 0 10px 30px rgba(0, 0, 0, 0.25);
+  padding: 14px;
+}
+
+#sketch.panel {
+  margin-left: auto;
+  margin-right: auto;
+}
+
+.panel.log-panel {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+}
+
+.panel.bets-panel .tiny {
+  margin-bottom: 12px;
+}
+
+.bet-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(120px, 1fr));
+  gap: 10px;
+  margin-bottom: 12px;
+}
+
+.bet-grid button {
+  width: 100%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 6px;
+}
+
+.bet-label {
+  font-weight: 600;
+}
+
+.bet-grid button[disabled] {
+  opacity: 0.4;
+  cursor: not-allowed;
+}
+
+.log-title {
+  margin: 6px 0 0;
+}
+
+.roll-log {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+  overflow-y: auto;
+  max-height: 460px;
+  padding-right: 4px;
+}
+
+.roll-entry {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  padding: 6px 8px;
+  border-radius: 10px;
+  background: #101535;
+  border: 1px solid #2a3264;
+  font-size: 13px;
+}
+
+.roll-dot {
+  width: 10px;
+  height: 10px;
+  border-radius: 50%;
+  display: inline-block;
+}
+
+.roll-color {
+  flex: 1;
+  font-weight: 600;
+}
+
+.roll-steps {
+  color: var(--accent);
+  font-weight: 600;
+}
+
+h1 {
+  font-size: 18px;
+  margin: 6px 0 12px;
+  font-weight: 700;
+}
+
+.row {
+  display: flex;
+  gap: 8px;
+  align-items: center;
+  flex-wrap: wrap;
+}
+
+.row.controls {
+  margin-bottom: 6px;
+}
+
+.row.tile-mode {
+  margin: 8px 0;
+}
+
+.row.bet-actions {
+  margin: 10px 0;
+}
+
+button,
+select {
+  background: #1d244a;
+  color: var(--ink);
+  border: 1px solid #2a3264;
+  border-radius: 12px;
+  padding: 10px 12px;
+  font-weight: 600;
+  cursor: pointer;
+}
+
+button:hover {
+  filter: brightness(1.1);
+}
+
+button:active {
+  transform: translateY(1px);
+}
+
+button.secondary {
+  background: #101535;
+  color: var(--muted);
+}
+
+.badge {
+  display: inline-block;
+  padding: 3px 8px;
+  border-radius: 999px;
+  font-size: 12px;
+  background: #1d244a;
+  border: 1px solid #2a3264;
+  color: var(--muted);
+}
+
+.stat {
+  display: flex;
+  justify-content: space-between;
+  border: 1px solid #2a3264;
+  background: #101535;
+  padding: 8px 10px;
+  border-radius: 10px;
+}
+
+.stat.points {
+  margin-top: 12px;
+}
+
+.stat + .stat {
+  margin-top: 8px;
+}
+
+.section-title {
+  margin-top: 14px;
+}
+
+.bets {
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: 8px;
+}
+
+.bet {
+  border: 1px solid #2a3264;
+  background: #101535;
+  padding: 8px;
+  border-radius: 10px;
+}
+
+.bet span {
+  font-weight: 700;
+}
+
+.lead {
+  color: var(--accent);
+}
+
+.winner {
+  color: var(--win);
+  font-weight: 800;
+}
+
+.loser {
+  color: var(--lose);
+  font-weight: 800;
+}
+
+.tiny {
+  font-size: 12px;
+  color: var(--muted);
+}
+
+.footer {
+  font-size: 12px;
+  color: var(--muted);
+  margin-top: 8px;
+}
+
+canvas {
+  border-radius: 16px;
+  box-shadow: 0 10px 30px rgba(0, 0, 0, 0.25);
+}
